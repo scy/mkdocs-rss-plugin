@@ -50,7 +50,7 @@
       <pubDate>{{ item.pub_date }}</pubDate>
       {% if item.link is not none %}<source url="{{ feed.rss_url }}">{{ feed.title }}</source>{% endif %}
       {% if item.comments_url is not none %}<comments>{{ item.comments_url|e }}</comments>{% endif %}
-      {% if item.guid is not none %}<guid isPermaLink="true">{{ item.guid }}</guid>{% endif %}
+      {% if item.guid is not none %}<guid isPermaLink="{{ "true" if item.guid_is_permalink else "false" }}">{{ item.guid }}</guid>{% endif %}
       {% if item.image is not none %}
       <enclosure url="{{ item.image[0] }}" type="{{ item.image[1] }}" length="{{ item.image[2] }}" />
       {% endif %}

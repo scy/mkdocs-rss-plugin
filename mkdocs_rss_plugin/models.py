@@ -62,6 +62,7 @@ class PageInformation:
     created: datetime | None = None
     description: str | None = None
     guid: str | None = None
+    guid_is_permalink: bool | None = None
     image: tuple[str, str, int] | None = None
     link: str | None = None
     pub_date: str | None = None

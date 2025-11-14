@@ -323,6 +323,13 @@ class GitRssPlugin(BasePlugin[RssPluginConfig]):
         else:
             page_url_comments = None
 
+        if "guid" in page.meta:
+            guid = page.meta["guid"]
+            guid_is_permalink = False
+        else:
+            guid = page.canonical_url
+            guid_is_permalink = True
+
         # append to list to be filtered later
         self.pages_to_filter.append(
             PageInformation(
@@ -338,7 +345,8 @@ class GitRssPlugin(BasePlugin[RssPluginConfig]):
                     chars_count=self.config.abstract_chars_count,
                     abstract_delimiter=self.config.abstract_delimiter,
                 ),
-                guid=page.canonical_url,
+                guid=guid,
+                guid_is_permalink=guid_is_permalink,
                 link=page_url_full,
                 title=page.title,
                 updated=page_dates[1],
